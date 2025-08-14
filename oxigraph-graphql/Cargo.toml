@@ -1,0 +1,74 @@
+[package]
+name = "oxigraph-graphql"
+version = "0.1.0"
+edition = "2021"
+authors = ["Syrinx Contributors"]
+description = "GraphQL to SPARQL transformation library inspired by GraphSPARQL research"
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/yourusername/syrinx"
+keywords = ["graphql", "sparql", "rdf", "knowledge-graph", "semantic-web"]
+categories = ["database", "web-programming"]
+
+[dependencies]
+# Core dependencies
+async-graphql = { version = "7.0", features = ["chrono", "uuid", "tracing", "dynamic-schema"] }
+async-graphql-parser = "7.0"
+async-graphql-value = "7.0"
+
+# RDF and SPARQL
+oxigraph = { version = "0.4", features = ["rocksdb", "http-client"] }
+sophia = { version = "0.8" }
+spargebra = "0.3"  # SPARQL algebra library
+
+# Async runtime
+tokio = { version = "1.40", features = ["full"] }
+futures = "0.3"
+async-trait = "0.1"
+
+# HTTP client for federated queries
+reqwest = { version = "0.12", features = ["json", "stream"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Error handling
+thiserror = "1.0"
+anyhow = "1.0"
+
+# Logging
+tracing = "0.1"
+
+# Caching
+lru = "0.12"
+
+# Utilities
+indexmap = { version = "2.5", features = ["serde"] }
+petgraph = "0.6"  # For query dependency graphs
+once_cell = "1.20"
+parking_lot = "0.12"
+dashmap = "6.0"
+
+# Date/Time
+chrono = { version = "0.4", features = ["serde"] }
+
+# UUID
+uuid = { version = "1.10", features = ["v4", "serde"] }
+
+# Hashing
+sha2 = "0.10"
+
+[dev-dependencies]
+criterion = { version = "0.5", features = ["html_reports"] }
+proptest = "1.5"
+tokio-test = "0.4"
+pretty_assertions = "1.4"
+wiremock = "0.6"  # For mocking SPARQL endpoints in tests
+
+
+[features]
+default = ["cache", "federation"]
+cache = []
+federation = []
+experimental = []

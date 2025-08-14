@@ -1,0 +1,235 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix syrinx: <http://syrinx.ai/ontology#> .
+@prefix nfo: <http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#> .
+@prefix exif: <http://www.w3.org/2003/12/exif/ns#> .
+
+# Syrinx Bridge Ontology
+# Unifies core media metadata ontologies for the Syrinx knowledge graph system
+
+<http://syrinx.ai/ontology> a owl:Ontology ;
+    rdfs:label "Syrinx Bridge Ontology" ;
+    rdfs:comment "A bridge ontology that unifies Dublin Core, EXIF, XMP, IPTC, EBU Core, and Nepomuk NFO for media file metadata management" ;
+    dc:creator "Syrinx System" ;
+    dc:date "2024-08-12" ;
+    owl:versionInfo "1.0" .
+
+# Core Classes
+
+syrinx:MediaFile a owl:Class ;
+    rdfs:label "Media File" ;
+    rdfs:comment "A file containing media content (image, video, or audio)" ;
+    rdfs:subClassOf nfo:FileDataObject .
+
+syrinx:ImageFile a owl:Class ;
+    rdfs:label "Image File" ;
+    rdfs:comment "A file containing image data" ;
+    rdfs:subClassOf syrinx:MediaFile .
+
+syrinx:VideoFile a owl:Class ;
+    rdfs:label "Video File" ;
+    rdfs:comment "A file containing video data" ;
+    rdfs:subClassOf syrinx:MediaFile .
+
+syrinx:AudioFile a owl:Class ;
+    rdfs:label "Audio File" ;
+    rdfs:comment "A file containing audio data" ;
+    rdfs:subClassOf syrinx:MediaFile .
+
+syrinx:RawImageFile a owl:Class ;
+    rdfs:label "RAW Image File" ;
+    rdfs:comment "A file containing unprocessed image data from a digital camera" ;
+    rdfs:subClassOf syrinx:ImageFile .
+
+# Properties
+
+syrinx:mediaType a owl:DatatypeProperty ;
+    rdfs:label "media type" ;
+    rdfs:comment "The type of media content (image, video, audio)" ;
+    rdfs:domain syrinx:MediaFile ;
+    rdfs:range rdfs:Literal .
+
+syrinx:scanTime a owl:DatatypeProperty ;
+    rdfs:label "scan time" ;
+    rdfs:comment "The timestamp when the file was scanned by Syrinx" ;
+    rdfs:domain syrinx:MediaFile ;
+    rdfs:range rdfs:Literal .
+
+syrinx:extractionSuccess a owl:DatatypeProperty ;
+    rdfs:label "extraction success" ;
+    rdfs:comment "Whether metadata extraction was successful" ;
+    rdfs:domain syrinx:MediaFile ;
+    rdfs:range rdfs:Literal .
+
+syrinx:hasMetadata a owl:ObjectProperty ;
+    rdfs:label "has metadata" ;
+    rdfs:comment "Links a media file to its extracted metadata" ;
+    rdfs:domain syrinx:MediaFile ;
+    rdfs:range syrinx:MetadataRecord .
+
+syrinx:MetadataRecord a owl:Class ;
+    rdfs:label "Metadata Record" ;
+    rdfs:comment "A record of metadata extracted from a media file" .
+
+# Format-specific classes
+
+syrinx:JpegFile a owl:Class ;
+    rdfs:label "JPEG File" ;
+    rdfs:subClassOf syrinx:ImageFile .
+
+syrinx:PngFile a owl:Class ;
+    rdfs:label "PNG File" ;
+    rdfs:subClassOf syrinx:ImageFile .
+
+syrinx:TiffFile a owl:Class ;
+    rdfs:label "TIFF File" ;
+    rdfs:subClassOf syrinx:ImageFile .
+
+syrinx:Mp4File a owl:Class ;
+    rdfs:label "MP4 File" ;
+    rdfs:subClassOf syrinx:VideoFile .
+
+syrinx:Mp3File a owl:Class ;
+    rdfs:label "MP3 File" ;
+    rdfs:subClassOf syrinx:AudioFile .
+
+syrinx:FlacFile a owl:Class ;
+    rdfs:label "FLAC File" ;
+    rdfs:subClassOf syrinx:AudioFile .
+
+# Camera and device properties
+
+syrinx:capturedWith a owl:ObjectProperty ;
+    rdfs:label "captured with" ;
+    rdfs:comment "The device used to capture the media" ;
+    rdfs:domain syrinx:MediaFile ;
+    rdfs:range syrinx:CaptureDevice .
+
+syrinx:CaptureDevice a owl:Class ;
+    rdfs:label "Capture Device" ;
+    rdfs:comment "A device capable of capturing media (camera, microphone, etc.)" .
+
+syrinx:Camera a owl:Class ;
+    rdfs:label "Camera" ;
+    rdfs:subClassOf syrinx:CaptureDevice .
+
+syrinx:deviceMake a owl:DatatypeProperty ;
+    rdfs:label "device make" ;
+    rdfs:comment "The manufacturer of the capture device" ;
+    rdfs:domain syrinx:CaptureDevice ;
+    rdfs:range rdfs:Literal .
+
+syrinx:deviceModel a owl:DatatypeProperty ;
+    rdfs:label "device model" ;
+    rdfs:comment "The model of the capture device" ;
+    rdfs:domain syrinx:CaptureDevice ;
+    rdfs:range rdfs:Literal .
+
+# Location properties
+
+syrinx:capturedAt a owl:ObjectProperty ;
+    rdfs:label "captured at" ;
+    rdfs:comment "The location where the media was captured" ;
+    rdfs:domain syrinx:MediaFile ;
+    rdfs:range syrinx:Location .
+
+syrinx:Location a owl:Class ;
+    rdfs:label "Location" ;
+    rdfs:comment "A geographic location" .
+
+syrinx:latitude a owl:DatatypeProperty ;
+    rdfs:label "latitude" ;
+    rdfs:comment "Geographic latitude coordinate" ;
+    rdfs:domain syrinx:Location ;
+    rdfs:range rdfs:Literal .
+
+syrinx:longitude a owl:DatatypeProperty ;
+    rdfs:label "longitude" ;
+    rdfs:comment "Geographic longitude coordinate" ;
+    rdfs:domain syrinx:Location ;
+    rdfs:range rdfs:Literal .
+
+# Technical properties
+
+syrinx:imageWidth a owl:DatatypeProperty ;
+    rdfs:label "image width" ;
+    rdfs:comment "Width of the image in pixels" ;
+    rdfs:domain syrinx:ImageFile ;
+    rdfs:range rdfs:Literal .
+
+syrinx:imageHeight a owl:DatatypeProperty ;
+    rdfs:label "image height" ;
+    rdfs:comment "Height of the image in pixels" ;
+    rdfs:domain syrinx:ImageFile ;
+    rdfs:range rdfs:Literal .
+
+syrinx:duration a owl:DatatypeProperty ;
+    rdfs:label "duration" ;
+    rdfs:comment "Duration of the media content" ;
+    rdfs:domain syrinx:MediaFile ;
+    rdfs:range rdfs:Literal .
+
+syrinx:bitrate a owl:DatatypeProperty ;
+    rdfs:label "bitrate" ;
+    rdfs:comment "Bitrate of the media content" ;
+    rdfs:domain syrinx:MediaFile ;
+    rdfs:range rdfs:Literal .
+
+# Content properties
+
+syrinx:hasKeyword a owl:DatatypeProperty ;
+    rdfs:label "has keyword" ;
+    rdfs:comment "A keyword or tag associated with the media" ;
+    rdfs:domain syrinx:MediaFile ;
+    rdfs:range rdfs:Literal .
+
+syrinx:description a owl:DatatypeProperty ;
+    rdfs:label "description" ;
+    rdfs:comment "A textual description of the media content" ;
+    rdfs:domain syrinx:MediaFile ;
+    rdfs:range rdfs:Literal .
+
+syrinx:copyright a owl:DatatypeProperty ;
+    rdfs:label "copyright" ;
+    rdfs:comment "Copyright information for the media" ;
+    rdfs:domain syrinx:MediaFile ;
+    rdfs:range rdfs:Literal .
+
+# Collection properties
+
+syrinx:belongsToCollection a owl:ObjectProperty ;
+    rdfs:label "belongs to collection" ;
+    rdfs:comment "Indicates that a media file belongs to a collection" ;
+    rdfs:domain syrinx:MediaFile ;
+    rdfs:range syrinx:MediaCollection .
+
+syrinx:MediaCollection a owl:Class ;
+    rdfs:label "Media Collection" ;
+    rdfs:comment "A collection of related media files" .
+
+syrinx:collectionName a owl:DatatypeProperty ;
+    rdfs:label "collection name" ;
+    rdfs:comment "Name of a media collection" ;
+    rdfs:domain syrinx:MediaCollection ;
+    rdfs:range rdfs:Literal .
+
+# System properties
+
+syrinx:processingStatus a owl:DatatypeProperty ;
+    rdfs:label "processing status" ;
+    rdfs:comment "Current processing status of the media file in Syrinx" ;
+    rdfs:domain syrinx:MediaFile ;
+    rdfs:range rdfs:Literal .
+
+syrinx:lastModified a owl:DatatypeProperty ;
+    rdfs:label "last modified" ;
+    rdfs:comment "Timestamp when the file was last modified" ;
+    rdfs:domain syrinx:MediaFile ;
+    rdfs:range rdfs:Literal .
+
+syrinx:checksum a owl:DatatypeProperty ;
+    rdfs:label "checksum" ;
+    rdfs:comment "Cryptographic hash of the file content" ;
+    rdfs:domain syrinx:MediaFile ;
+    rdfs:range rdfs:Literal .

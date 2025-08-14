@@ -1,0 +1,49 @@
+use clap::Parser;
+use syrinx::{cli::{Cli, Commands}, Result};
+use tracing_subscriber::fmt::time::ChronoLocal;
+use std::path::PathBuf;
+
+#[tokio::main]
+async fn main() -> Result<()> {
+    // Initialize logging with timestamps
+    tracing_subscriber::fmt()
+        .with_timer(ChronoLocal::new("%Y-%m-%d %H:%M:%S%.3f".to_string()))
+        .with_target(false)
+        .init();
+    
+    // Parse CLI arguments
+    let cli = Cli::parse();
+    
+    // Load configuration
+    let config_path = dirs::home_dir()
+        .map(|p| p.join(".syrinx/config.toml"))
+        .unwrap_or_else(|| PathBuf::from("config.toml"));
+    
+    let config = if config_path.exists() {
+        syrinx::Config::from_file(&config_path)?
+    } else {
+        tracing::info!("No config file found, using defaults");
+        syrinx::Config::default()
+    };
+    
+    // Execute command
+    match cli.command {
+        Commands::Scan { path, recursive, types, jobs: _, skip_existing: _ } => {
+            syrinx::commands::scan::execute(path, recursive, Some(types), &config).await?;
+        }
+        Commands::Query { query, format, output: _ } => {
+            syrinx::commands::query::execute(&query, &format, &config).await?;
+        }
+        Commands::Serve { port, playground, host } => {
+            syrinx::commands::serve::execute(host, port, playground, &config).await?;
+        }
+        Commands::Endpoint { port, updates, host } => {
+            syrinx::commands::endpoint::execute(host, port, updates, &config).await?;
+        }
+        Commands::Status => {
+            syrinx::commands::status::execute(&config).await?;
+        }
+    }
+    
+    Ok(())
+}

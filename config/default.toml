@@ -1,0 +1,150 @@
+# Syrinx Default Configuration
+
+[database]
+# Path to the OxiGraph database
+path = "~/.syrinx/knowledge_graph.db"
+# Automatic backup interval in hours
+backup_interval_hours = 24
+# Maximum database size in MB (0 = unlimited)
+max_size_mb = 0
+
+[scanner]
+# Number of parallel jobs for scanning
+parallel_jobs = 4
+# Cache extracted metadata to avoid re-extraction
+cache_metadata = true
+# Compute file hashes for deduplication
+enable_hashing = true
+# Hash algorithm (sha256, sha512, blake3)
+hash_algorithm = "sha256"
+# Supported file extensions
+supported_extensions = [
+    # Images
+    "jpg", "jpeg", "png", "tiff", "tif", "gif", "bmp", "webp", "heic", "avif",
+    # RAW Images  
+    "raw", "cr2", "nef", "arw", "dng", "raf", "orf", "rw2", "pef", "srw", "x3f", 
+    "3fr", "fff", "iiq", "k25", "kdc", "mef", "mos", "mrw", "nrw", "ptx", "r3d", 
+    "rwl", "sr2", "srf",
+    # Video  
+    "mp4", "avi", "mov", "mkv", "webm", "flv", "wmv", "m4v", "3gp", "asf", "f4v", 
+    "m2ts", "mts", "ts", "vob", "ogv",
+    # RAW Video
+    "braw", "cdx", "mlv", "prores", "dnxhd",
+    # Audio
+    "mp3", "flac", "wav", "aac", "ogg", "m4a", "wma", "opus", "ape", "aiff", "au", 
+    "ra", "amr", "3ga", "mka",
+    # Lossless Audio
+    "alac", "wv", "tta", "tak"
+]
+# Patterns to ignore during scanning
+ignore_patterns = [".*", "Thumbs.db", ".DS_Store", "__MACOSX"]
+
+[metadata]
+# Extract EXIF metadata
+extract_exif = true
+# Extract XMP metadata
+extract_xmp = true
+# Extract IPTC metadata
+extract_iptc = true
+# Maximum metadata field size in bytes
+max_field_size = 10240
+# Timeout for metadata extraction per file (seconds)
+extraction_timeout = 30
+
+[ontology]
+# Directory containing ontology files
+directory = "./ontologies"
+# Automatically reload ontologies on change
+auto_reload = true
+# Enable ontology validation
+validation_enabled = true
+# Cache remote ontologies
+cache_remote = true
+# Remote ontology cache TTL in hours
+cache_ttl_hours = 168
+
+[sparql_endpoint]
+# Default port for SPARQL endpoint
+default_port = 7777
+# Enable SPARQL UPDATE operations
+enable_updates = false
+# Query timeout in seconds
+query_timeout_seconds = 30
+# Maximum result size in MB
+max_result_size_mb = 100
+# Enable CORS
+cors_enabled = true
+# Allowed CORS origins
+cors_origins = ["*"]
+
+[graphql]
+# Default port for GraphQL server
+default_port = 4000
+# Enable GraphQL playground
+playground_enabled = true
+# Enable introspection
+introspection_enabled = true
+# Maximum query complexity
+max_query_complexity = 100
+# Maximum query depth
+max_query_depth = 10
+# Enable CORS
+cors_enabled = true
+# Rate limit per minute
+rate_limit_per_minute = 60
+
+[cache]
+# Enable caching
+enabled = true
+# Cache size in number of entries
+size = 10000
+# Cache TTL in seconds
+ttl_seconds = 3600
+# Enable compression
+compression = true
+
+[logging]
+# Log level (trace, debug, info, warn, error)
+level = "info"
+# Log file path
+file = "~/.syrinx/syrinx.log"
+# Enable console output
+console = true
+# Log format (json, pretty, compact)
+format = "pretty"
+# Maximum log file size in MB
+max_file_size_mb = 100
+# Number of log files to keep
+max_files = 10
+
+[monitoring]
+# Enable Prometheus metrics
+prometheus_enabled = false
+# Prometheus metrics port
+prometheus_port = 9090
+# Enable OpenTelemetry
+otel_enabled = false
+# OpenTelemetry endpoint
+otel_endpoint = "http://localhost:4317"
+
+[security]
+# Enable authentication
+auth_enabled = false
+# Authentication type (basic, jwt, oauth2)
+auth_type = "basic"
+# API key for basic auth
+api_key = ""
+# JWT secret
+jwt_secret = ""
+# OAuth2 provider URL
+oauth2_provider = ""
+
+[performance]
+# Maximum memory usage in MB (0 = unlimited)
+max_memory_mb = 0
+# Maximum CPU cores to use (0 = all)
+max_cpu_cores = 0
+# Enable memory-mapped files
+use_mmap = true
+# Batch size for bulk operations
+batch_size = 1000
